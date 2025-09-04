@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Elite Agency: Professional 3D Graphic Design Services. Creating immersive 3D experiences, stunning visuals, and innovative designs." />
+  <meta name="keywords" content="3D design, graphic design, agency, visual artist, rendering, modeling" />
+  <meta name="author" content="Elite Agency" />
+  <title>Elite Agency - Professional 3D Graphic Design & Visual Arts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Advanced Graphics & Animations */
+    .fade-in {
+      animation: fadeIn 1.5s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    .slide-in-left {
+      animation: slideInLeft 1s ease forwards;
+      opacity: 0;
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .slide-in-right {
+      animation: slideInRight 1s ease forwards;
+      opacity: 0;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Professional Logo Animation */
+    .elite-logo {
+      font-family: 'Orbitron', monospace;
+      background: linear-gradient(45deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 3s ease infinite;
+      text-shadow: 0 0 20px rgba(102, 126, 234, 0.5), 0 0 40px rgba(102, 126, 234, 0.3);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .elite-logo:hover {
+      transform: scale(1.05);
+    }
+    .elite-logo::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe);
+      border-radius: 10px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .elite-logo:hover::after {
+      opacity: 1;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Typewriter effect */
+    .typewriter {
+      overflow: hidden;
+      border-right: 0.15em solid #61dafb;
+      white-space: nowrap;
+      margin: 0 auto;
+      letter-spacing: 0.15em;
+      animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #61dafb; }
+    }
+
+    /* Particle Background */
+    #particles-js {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1;
+    }
+
+    /* Professional Portfolio */
+    .portfolio-item {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      position: relative;
+    }
+    .portfolio-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 10;
+    }
+    .portfolio-item:hover::before {
+      opacity: 1;
+    }
+    .portfolio-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Testimonials Slider */
+    .testimonial-slider {
+      overflow: hidden;
+    }
+    .testimonial-item {
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.5s ease;
+    }
+    .testimonial-active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Process Timeline */
+    .process-line {
+      position: relative;
+    }
+    .process-line::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #667eea, #764ba2);
+    }
+    .process-step {
+      position: relative;
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 32px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: 2px solid #1f1f1f;
+      z-index: 1;
+    }
+
+    /* Loading Animation */
+    .loading {
+      opacity: 0;
+      animation: loadIn 0.6s ease forwards;
+    }
+    @keyframes loadIn {
+      to { opacity: 1; }
+    }
+
+    /* Professional Skills */
+    .skill-bar {
+      width: 0%;
+      transition: width 2s ease;
+    }
+
+    /* Advanced Form Styling */
+    .custom-input {
+      border-bottom: 2px solid #667eea;
+      transition: all 0.3s ease;
+    }
+    .custom-input:focus {
+      border-bottom-color: #61dafb;
+      box-shadow: 0 4px 0 0 #667eea;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans loading">
+
+  <!-- Particle Background -->
+  <div id="particles-js" style="position: fixed; z-index: -1;"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="fixed inset-0 bg-gray-900 flex items-center justify-center z-50">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-indigo-500"></div>
+      <p class="mt-4 text-xl text-indigo-400">Loading Elite Agency...</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed w-full bg-gray-900 bg-opacity-95 backdrop-blur-lg z-40 shadow-2xl border-b border-indigo-900/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-3xl font-bold text-indigo-400 hover:text-indigo-600 transition-all duration-300 elite-logo">ELITE AGENCY</a>
+      <ul class="hidden md:flex space-x-8 text-gray-300">
+        <li><a href="#home" class="hover:text-indigo-400 transition-colors duration-300 relative group">Home
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+        <li><a href="#about" class="hover:text-indigo-400 transition-colors duration-300 relative group">About
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+        <li><a href="#services" class="hover:text-indigo-400 transition-colors duration-300 relative group">Services
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+        <li><a href="#portfolio" class="hover:text-indigo-400 transition-colors duration-300 relative group">Portfolio
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+        <li><a href="#process" class="hover:text-indigo-400 transition-colors duration-300 relative group">Process
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+        <li><a href="#testimonials" class="hover:text-indigo-400 transition-colors duration-300 relative group">Testimonials
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+        <li><a href="#contact" class="hover:text-indigo-400 transition-colors duration-300 relative group">Contact
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+        </a></li>
+      </ul>
+      <button id="menu-btn" class="md:hidden focus:outline-none transition-transform duration-300">
+        <svg class="w-8 h-8 text-gray-300 hover:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 bg-opacity-95 backdrop-blur-lg border-b border-indigo-900/20">
+      <ul class="flex flex-col space-y-4 p-4 text-gray-300">
+        <li><a href="#home" class="block hover:text-indigo-400 transition-all duration-300">Home</a></li>
+        <li><a href="#about" class="block hover:text-indigo-400 transition-all duration-300">About</a></li>
+        <li><a href="#services" class="block hover:text-indigo-400 transition-all duration-300">Services</a></li>
+        <li><a href="#portfolio" class="block hover:text-indigo-400 transition-all duration-300">Portfolio</a></li>
+        <li><a href="#process" class="block hover:text-indigo-400 transition-all duration-300">Process</a></li>
+        <li><a href="#testimonials" class="block hover:text-indigo-400 transition-all duration-300">Testimonials</a></li>
+        <li><a href="#contact" class="block hover:text-indigo-400 transition-all duration-300">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-6 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 relative">
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <h1 class="text-6xl md:text-8xl font-black mb-6 fade-in" data-aos="fade-up" style="line-height: 0.9;">ELITE AGENCY</h1>
+      <p class="text-xl md:text-3xl text-cyan-300 max-w-2xl mx-auto mb-4 fade-in typewriter" data-aos="fade-up" data-aos-delay="300">
+        Professional 3D Graphic Design & Visual Arts
+      </p>
+      <p class="text-lg text-gray-300 max-w-xl mx-auto mb-8 fade-in" data-aos="fade-up" data-aos-delay="600">
+        Crafting immersive 3D experiences, stunning visuals, and innovative designs that bring your vision to life.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in" data-aos="fade-up" data-aos-delay="900">
+        <a href="#portfolio" class="inline-block bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-4 px-10 rounded-full shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+          View Our Work
+        </a>
+        <a href="#contact" class="inline-block bg-transparent border-2 border-indigo-400 hover:bg-indigo-400 hover:text-gray-900 text-indigo-400 font-bold py-3 px-8 rounded-full transition-all duration-300">
+          Get Free Quote
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-100" data-aos="fade-up">Our Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="service-card bg-gradient-to-br from-gray-800 to-gray-700 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105" data-aos="fade-up">
+          <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-100">3D Modeling</h3>
+          <p class="text-gray-300">High-precision 3D modeling for products, characters, and environments using industry-leading software.</p>
+        </div>
+        <div class="service-card bg-gradient-to-br from-gray-800 to-gray-700 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-100">Visual Effects</h3>
+          <p class="text-gray-300">Stunning visual effects for motion graphics, gaming, film, and interactive experiences.</p>
+        </div>
+        <div class="service-card bg-gradient-to-br from-gray-800 to-gray-700 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-100">Product Visualization</h3>
+          <p class="text-gray-300">Photorealistic product renders and marketing visuals that showcase your brand excellently.</p>
+        </div>
+        <div class="service-card bg-gradient-to-br from-gray-800 to-gray-700 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="600">
+          <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-100">Animation</h3>
+          <p class="text-gray-300">Smooth animations and motion graphics that bring your content to life with compelling storytelling.</p>
+        </div>
+        <div class="service-card bg-gradient-to-br from-gray-800 to-gray-700 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="800">
+          <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-100">Concept Art</h3>
+          <p class="text-gray-300">Stunning concept art and illustrations that serve as the foundation for your visual projects.</p>
+        </div>
+        <div class="service-card bg-gradient-to-br from-gray-800 to-gray-700 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="1000">
+          <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-100">VR & AR Development</h3>
+          <p class="text-gray-300">Cutting-edge virtual and augmented reality experiences for immersive storytelling and interaction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <h2 class="text-5xl font-bold mb-6 text-gray-100">About Elite Agency</h2>
+          <p class="text-lg text-gray-300 mb-6">
+            Elite Agency is a premier 3D graphic design studio specializing in creating captivating visual experiences. With a team of skilled artists and designers, we blend cutting-edge technology with creative vision to deliver projects that exceed expectations.
+          </p>
+          <p class="text-lg text-gray-300 mb-8">
+            From concept to completion, we bring your ideas to life through photorealistic renders, engaging animations, and innovative visual solutions. Our passion for creativity drives us to push boundaries and deliver exceptional results.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-center">
+              <div class="w-6 h-6 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">10+ Years of Experience</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">500+ Successful Projects</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <span class="text-gray-300">Award-Winning Designs</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center" data-aos="fade-left">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/54e4a500-4765-46b0-beff-935443ee8517.png" alt="Professional team at Elite Agency working on 3D design projects" class="rounded-2xl shadow-2xl w-full max-w-md" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-24 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-100" data-aos="fade-up">Our Portfolio</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="portfolio-item bg-gray-800 rounded-2xl overflow-hidden shadow-xl group cursor-pointer" data-aos="fade-up">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/24c3b058-af43-496c-a39e-12b51b2125b7.png" alt="Futuristic spaceship 3D model with detailed metallic textures and glowing thrusters" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="p-6 relative z-20">
+            <h3 class="text-xl font-bold mb-2 text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">Futuristic Spaceship</h3>
+            <p class="text-gray-300">Detailed sci-fi spacecraft model with advanced materials and lighting.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-indigo-500 bg-opacity-20 text-indigo-300 rounded-full text-sm font-medium">Blender</span>
+              <span class="px-3 py-1 bg-cyan-500 bg-opacity-20 text-cyan-300 rounded-full text-sm font-medium">Cycles</span>
+              <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-300 rounded-full text-sm font-medium">HDRi</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item bg-gray-800 rounded-2xl overflow-hidden shadow-xl group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e5e2b8c4-e2b7-44ec-8f9d-2bcd120bd421.png" alt="Dynamic fantasy warrior character with intricate armor and weapon details" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="p-6 relative z-20">
+            <h3 class="text-xl font-bold mb-2 text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">Fantasy Warrior</h3>
+            <p class="text-gray-300">Fully rigged character model with detailed textures and animation capabilities.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-300 rounded-full text-sm font-medium">ZBrush</span>
+              <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-300 rounded-full text-sm font-medium">Maya</span>
+              <span class="px-3 py-1 bg-pink-500 bg-opacity-20 text-pink-300 rounded-full text-sm font-medium">Substance</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item bg-gray-800 rounded-2xl overflow-hidden shadow-xl group cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e17c5168-88b7-4724-9d59-4ec5904806d3.png" alt="Modern living room interior with photorealistic lighting and materials" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="p-6 relative z-20">
+            <h3 class="text-xl font-bold mb-2 text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">Luxury Interior</h3>
+            <p class="text-gray-300">High-end architectural visualization with advanced lighting and compositing.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-red-500 bg-opacity-20 text-red-300 rounded-full text-sm font-medium">3ds Max</span>
+              <span class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-300 rounded-full text-sm font-medium">V-Ray</span>
+              <span class="px-3 py-1 bg-orange-500 bg-opacity-20 text-orange-300 rounded-full text-sm font-medium">Photoshop</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item bg-gray-800 rounded-2xl overflow-hidden shadow-xl group cursor-pointer" data-aos="fade-up" data-aos-delay="600">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e99c1eeb-5b9e-40b4-aa59-e43595ec370d.png" alt="Wireless headphone product visualization with reflective surfaces" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="p-6 relative z-20">
+            <h3 class="text-xl font-bold mb-2 text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">Premium Headphones</h3>
+            <p class="text-gray-300">Photorealistic product render with advanced materials and realistic lighting setup.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-indigo-500 bg-opacity-20 text-indigo-300 rounded-full text-sm font-medium">Cinema 4D</span>
+              <span class="px-3 py-1 bg-cyan-500 bg-opacity-20 text-cyan-300 rounded-full text-sm font-medium">Arnold</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item bg-gray-800 rounded-2xl overflow-hidden shadow-xl group cursor-pointer" data-aos="fade-up" data-aos-delay="800">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/76d9af1c-224c-4aa6-a48f-ef0a39f4467e.png" alt="Abstract 3D art piece with dynamic shapes and vibrant colors" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="p-6 relative z-20">
+            <h3 class="text-xl font-bold mb-2 text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">Abstract Sculpture</h3>
+            <p class="text-gray-300">Creative 3D art exploring form, color, and movement in digital space.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-pink-500 bg-opacity-20 text-pink-300 rounded-full text-sm font-medium">Houdini</span>
+              <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-300 rounded-full text-sm font-medium">After Effects</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item bg-gray-800 rounded-2xl overflow-hidden shadow-xl group cursor-pointer" data-aos="fade-up" data-aos-delay="1000">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d836f453-9708-4231-9893-1145c61a1e20.png" alt="Futuristic cityscape at night with neon lighting and atmospheric effects" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="p-6 relative z-20">
+            <h3 class="text-xl font-bold mb-2 text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">Cyberpunk City</h3>
+            <p class="text-gray-300">Detailed urban environment with advanced lighting, particles, and post-processing.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-300 rounded-full text-sm font-medium">Unreal Engine</span>
+              <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-300 rounded-full text-sm font-medium">Real Time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process" class="py-24 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-100" data-aos="fade-up">Our Creative Process</h2>
+      <div class="relative process-line">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+          <div class="process-step text-center" data-aos="fade-up">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-100">Discovery</h3>
+            <p class="text-gray-300">We analyze your project requirements and gather inspiration to understand your vision.</p>
+          </div>
+          <div class="process-step text-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-100">Concept & Research</h3>
+            <p class="text-gray-300">We create initial sketches, mood boards, and technical research to lay the foundation.</p>
+          </div>
+          <div class="process-step text-center" data-aos="fade-up" data-aos-delay="400">
+            <div class="bg-gradient-to-r from-cyan-500 to-blue-500 w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-100">Creation & Refinement</h3>
+            <p class="text-gray-300">Our artists bring concepts to life with detailed 3D modeling, texturing, and rendering.</p>
+          </div>
+          <div class="process-step text-center" data-aos="fade-up" data-aos-delay="600">
+            <div class="bg-gradient-to-r from-green-500 to-teal-500 w-32 h-32
